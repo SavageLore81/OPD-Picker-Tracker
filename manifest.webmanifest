@@ -1,1 +1,24 @@
-{"name":"OPD Picker Performance Tracker","short_name":"Picker Tracker","start_url":"./","display":"standalone","background_color":"#0b1220","theme_color":"#101827","description":"Local-first daily picker walk and performance tracking."}
+{
+  "name": "OPD Picker Performance Tracker",
+  "short_name": "Picker Tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Local-first daily picker walk and performance tracking.",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
