@@ -1,36 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827"><meta name="description" content="Local-first OPD picker performance tracker">
-  <title>OPD Picker Tracker</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Local-first OPD picker performance tracker">
+<title>OPD Picker Tracker</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar"><div><div class="eyebrow">OPERATIONS · PERSONAL TRACKER</div><h1>Picker Performance</h1></div><button id="installBtn" class="quiet hidden">Install</button></header>
 <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-view="dashboard">Dashboard</button><button class="tab" data-view="entry">Daily entry</button><button class="tab" data-view="associates">Associates</button><button class="tab" data-view="reports">Reports</button><button class="tab" data-view="backup">Backup</button></nav>
 <main>
 <section id="dashboard" class="view active">
-  <div class="section-head"><div><div class="eyebrow">OVERVIEW</div><h2>Performance snapshot</h2></div><input id="dashDate" type="date" aria-label="Dashboard date"></div>
-  <div class="stats"><article class="stat"><span>Department daily average</span><strong id="deptAvg">—</strong><small>Average of recorded associate daily averages</small></article><article class="stat"><span>At or above goal</span><strong id="goalCount">—</strong><small>Associates at 100% or higher</small></article><article class="stat"><span>Associates recorded</span><strong id="recordedCount">—</strong><small>For selected date</small></article></div>
-  <div class="two-col"><article class="panel"><div class="panel-head"><div><div class="eyebrow">RANKING 01</div><h3>Highest daily average</h3></div><span class="pill">100% target</span></div><div id="topRanking" class="ranking empty">No entries for this date yet.</div></article><article class="panel"><div class="panel-head"><div><div class="eyebrow">RANKING 02</div><h3>Most improved</h3></div><span class="pill green">Progress</span></div><div id="improvedRanking" class="ranking empty">Add more dated records to see improvement.</div></article></div>
-  <article class="panel"><div class="panel-head"><div><div class="eyebrow">DAILY DETAIL</div><h3>Walk completion breakdown</h3></div></div><div id="dailyTable" class="table-wrap"><p class="muted">No daily records yet.</p></div></article>
+<div class="section-head"><div><div class="eyebrow">OVERVIEW</div><h2>Performance snapshot</h2></div><input id="dashDate" type="date" aria-label="Dashboard date"></div>
+<div class="stats"><article class="stat"><span>Department daily average</span><strong id="deptAvg">—</strong><small>Average of recorded associate daily averages</small></article><article class="stat"><span>At or above goal</span><strong id="goalCount">—</strong><small>Associates at 100% or higher</small></article><article class="stat"><span>Associates recorded</span><strong id="recordedCount">—</strong><small>For selected date</small></article></div>
+<div class="two-col"><article class="panel"><div class="panel-head"><div><div class="eyebrow">RANKING 01</div><h3>Highest daily average</h3></div><span class="pill">100% target</span></div><div id="topRanking" class="ranking empty">No entries for this date yet.</div></article><article class="panel"><div class="panel-head"><div><div class="eyebrow">RANKING 02</div><h3>Most improved</h3></div><span class="pill green">Progress</span></div><div id="improvedRanking" class="ranking empty">Add more dated records to see improvement.</div></article></div>
+<article class="panel"><div class="panel-head"><div><div class="eyebrow">DAILY DETAIL</div><h3>End-of-day results</h3></div></div><div id="dailyTable" class="table-wrap"><p class="muted">No daily records yet.</p></div></article>
 </section>
-<section id="entry" class="view">
-  <div class="section-head"><div><div class="eyebrow">RECORD WALMART RESULTS</div><h2>Daily entry</h2></div></div>
-  <form id="entryForm" class="panel form-panel">
-    <div class="form-grid"><label>Associate name<input id="associateInput" list="associateOptions" placeholder="Type picker name" required maxlength="80"><datalist id="associateOptions"></datalist></label><label>Performance date<input id="entryDate" type="date" required></label></div>
-    <div class="panel-head walk-head"><div><div class="eyebrow">INDIVIDUAL PICK WALKS</div><h3>Enter each walk's final percentage</h3></div><button type="button" id="addWalk" class="secondary">＋ Add walk</button></div>
-    <div id="walkInputs" class="walk-inputs"></div>
-    <div class="form-grid final-grid"><label>Number of pick walks <input id="walkCount" type="number" min="1" step="1" placeholder="Auto-counted" readonly></label><label class="highlight-label">Final daily average (%)<input id="dailyAverage" type="number" min="0" max="1000" step="0.1" placeholder="Walmart reported result" required></label></div>
-    <p class="hint">Enter the daily average exactly as Walmart reports it. The app will not recalculate or replace it with a walk average.</p>
-    <div class="form-actions"><button type="reset" class="secondary">Clear form</button><button type="submit" class="primary">Save daily record</button></div><p id="formMessage" class="message" role="status"></p>
-  </form>
-  <article class="panel"><h3>Editing a saved day</h3><p class="muted">Saving the same associate on the same date updates that day's record, including its individual walks. Other dates remain in the history.</p></article>
+<section id="entry" class="view"><div class="section-head"><div><div class="eyebrow">RECORD WALMART RESULTS</div><h2>Daily entry</h2></div></div>
+<form id="entryForm" class="panel form-panel">
+<div class="form-grid"><label>Associate name<input id="associateInput" list="associateOptions" placeholder="Type picker name" required maxlength="80"><datalist id="associateOptions"></datalist></label><label>Performance date<input id="entryDate" type="date" required></label></div>
+<div class="form-grid final-grid"><label class="highlight-label">End-of-day percentage (%)<input id="dailyAverage" type="number" min="0" max="1000" step="0.1" placeholder="Walmart reported result" required></label></div>
+<p class="hint">Enter the final percentage Walmart reports for the associate at the end of the day. No individual walk entries or calculations are needed.</p>
+<div class="form-actions"><button type="reset" class="secondary">Clear form</button><button type="submit" class="primary">Save daily result</button></div><p id="formMessage" class="message" role="status"></p>
+</form><article class="panel"><h3>Editing a saved day</h3><p class="muted">Saving the same associate on the same date updates that day's end-of-day result. Other dates remain in the history.</p></article>
 </section>
 <section id="associates" class="view"><div class="section-head"><div><div class="eyebrow">PEOPLE</div><h2>Associate history</h2></div></div><article class="panel"><div class="form-grid"><label>Choose associate<select id="associateSelect"><option value="">Select an associate</option></select></label><label>Period<select id="associatePeriod"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="all">All history</option></select></label></div><div id="associateSummary" class="summary-grid"></div><div id="associateHistory" class="table-wrap"><p class="muted">Select an associate to view their history.</p></div></article></section>
 <section id="reports" class="view"><div class="section-head"><div><div class="eyebrow">TRENDS & COMPARISONS</div><h2>Performance reports</h2></div></div><article class="panel"><div class="form-grid"><label>From<input id="reportFrom" type="date"></label><label>To<input id="reportTo" type="date"></label></div><div class="form-actions"><button id="runReport" class="primary">Run report</button><button id="exportCsv" class="secondary">Export CSV</button></div><div id="reportResults"></div></article></section>
 <section id="backup" class="view"><div class="section-head"><div><div class="eyebrow">YOUR DEVICE, YOUR DATA</div><h2>Backup & settings</h2></div></div><article class="panel"><h3>Local data storage</h3><p class="muted">Records are stored in this browser on this device. They are not sent to Walmart or a server. Clearing browser data or changing devices can remove access, so export backups regularly.</p><div class="form-actions"><button id="exportJson" class="primary">Download full backup</button><label class="file-button secondary">Import backup<input id="importJson" type="file" accept="application/json"></label></div><p id="backupMessage" class="message" role="status"></p></article><article class="panel"><h3>Data controls</h3><p class="muted">You can remove an associate and their records from this device. Export a backup first if you may need the history later.</p><label>Associate<select id="deleteAssociateSelect"><option value="">Select an associate</option></select></label><button id="deleteAssociate" class="danger">Delete associate and all records</button></article></section>
-</main>
-<footer>OPD Picker Performance Tracker <span>· Local-first prototype</span></footer>
-<script src="app.js"></script>
-</body></html>
+</main><footer>OPD Picker Performance Tracker <span>· Local-first prototype</span></footer>
+<script src="app.js"></script></body></html>
